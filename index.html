@@ -10,16 +10,41 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="أساس">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<style>
+/* splash — inline so it paints with the first frame */
+html{background:#FDFAF1}
+#splash{position:fixed;inset:0;z-index:9000;background:#FDFAF1;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  -webkit-tap-highlight-color:transparent;touch-action:none}
+#splash .sp-mid{display:flex;flex-direction:column;align-items:center;opacity:0;animation:spIn .65s ease-out .05s both}
+#splash .sp-logo{width:min(74vw,292px);height:auto;display:block}
+#splash .sp-name{margin-top:2px;font-family:"Baloo Bhaijaan 2","Cairo",system-ui,-apple-system,sans-serif;
+  font-weight:800;font-size:44px;line-height:1.25;color:#241C3B}
+#splash .sp-foot{position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom,0px));text-align:center;
+  font-family:"Cairo",system-ui,-apple-system,sans-serif;font-size:13.5px;font-weight:600;color:#8B7B6A;
+  opacity:0;animation:spIn .65s ease-out .18s both}
+#splash.off{opacity:0;transition:opacity .42s ease-in}
+@keyframes spIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#splash .sp-mid,#splash .sp-foot{animation-duration:.01s}}
+</style>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div id="splash">
+  <div class="sp-mid">
+    <img class="sp-logo" src="img/splash-logo.png" alt="أساس" width="603" height="673">
+    <div class="sp-name">أساس</div>
+  </div>
+  <div class="sp-foot">عربي · حساب · إنجليزي</div>
+</div>
 <div id="app"></div>
 <noscript><p style="padding:24px;font-family:sans-serif;text-align:center">التطبيق محتاج تشغيل الجافاسكربت.</p></noscript>
 <script src="js/content.js"></script>
 <script src="js/quiz.js"></script>
+<script src="js/audio-clips.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/app.js"></script>
 </body>

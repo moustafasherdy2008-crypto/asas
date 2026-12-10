@@ -141,7 +141,9 @@ h1,h2,h3,p{margin:0}
 .formtile b{font-family:var(--display);font-size:28px;font-weight:700;line-height:1.3}
 .formtile small{font-size:10.5px;color:var(--ink2);font-weight:700}
 .wordrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
-.wordchip{display:flex;align-items:center;gap:6px;background:#FBF7F0;border-radius:16px;padding:8px 12px}
+.wordchip{display:flex;align-items:center;gap:6px;background:#FBF7F0;border-radius:16px;padding:8px 12px;font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .12s ease}
+.wordchip:active{transform:scale(.96);background:#F3ECE1}
+.wordchip:focus-visible{outline:3px solid var(--hue);outline-offset:2px}
 .wordchip b{font-size:16px;font-weight:800}
 .wordchip .we{font-size:22px;line-height:1}
 .wordchip.en b{font-family:var(--display);font-size:16px}

@@ -90,7 +90,7 @@
     }).join('');
     return '<div class="screen home">' +
       '<div class="brandbar">' +
-        '<img class="logo" src="img/logo.svg" alt="">' +
+        '<img class="logo" src="img/logo-mark.png" alt="">' +
         '<div class="brandtxt"><h1>أساس</h1><p>عربي · حساب · إنجليزي</p></div>' +
         '<div class="starpill big">' + IC_STAR + ' <b>' + ui(totalStars()) + '</b></div>' +
       '</div>' +
@@ -104,7 +104,7 @@
       '<p class="trust">يشتغل من غير نت · من غير إعلانات · من غير حساب</p>' +
       '<div class="homefoot">' +
         '<button class="ghost" data-action="parents">للوالدين</button>' +
-        '<span class="ver">النسخة ' + ui(1) + '.٠</span>' +
+        '<span class="ver">النسخة ' + ui(1) + '.٠.١</span>' +
       '</div>' +
     '</div>';
   }
@@ -144,6 +144,13 @@
   }
 
   /* ---------------- lesson cards ---------------- */
+  function sayList(first, words) {
+    return [first].concat((words || []).map(w => w.w)).join('|');
+  }
+  function wordChip(w) {
+    return '<button class="wordchip" data-action="speak" data-say="' + esc(w.w) + '" aria-label="اسمع ' + esc(w.w) + '">' +
+      '<span class="we">' + w.e + '</span><b>' + w.w + '</b></button>';
+  }
   function cardLetter(L) {
     const f = arForms(L);
     const keys = Object.keys(f);
@@ -153,11 +160,10 @@
       '<div class="bigletter">' + L.c + '</div>' +
       '<div class="chiprow">' +
         '<span class="chip">' + L.name + '</span>' +
-        '<button class="chip speakbtn" data-action="speak" data-text="' + L.name + '" aria-label="اسمع">' + IC_SPK + ' اسمع</button>' +
+        '<button class="chip speakbtn" data-action="speak" data-say="' + esc(sayList(L.name, L.words)) + '" aria-label="اسمع الحرف والكلمات">' + IC_SPK + ' اسمع</button>' +
       '</div>' +
       '<div class="forms">' + formsRow + '</div>' +
-      '<div class="wordrow">' + L.words.map(w =>
-        '<span class="wordchip"><span class="we">' + w.e + '</span><b>' + w.w + '</b></span>').join('') + '</div>' +
+      '<div class="wordrow">' + L.words.map(w => wordChip(w)).join('') + '</div>' +
     '</div>';
   }
   function cardShapeLetter(L) {
@@ -171,7 +177,8 @@
     return '<div class="slide">' +
       '<div class="slidetitle">حرف «' + L.c + '» — ' + L.name + '</div>' +
       '<div class="formgrid">' + row + '</div>' + note +
-      '<div class="wordrow">' + L.words.map(w => '<span class="wordchip"><span class="we">' + w.e + '</span><b>' + w.w + '</b></span>').join('') + '</div>' +
+      '<div class="chiprow"><button class="chip speakbtn" data-action="speak" data-say="' + esc(sayList(L.name, L.words)) + '" aria-label="اسمع الحرف والكلمات">' + IC_SPK + ' اسمع</button></div>' +
+      '<div class="wordrow">' + L.words.map(w => wordChip(w)).join('') + '</div>' +
     '</div>';
   }
   function cardHaraka(h, madd) {
@@ -186,8 +193,8 @@
       '<div class="slidetitle">' + h.name + '</div>' +
       '<div class="bigletter">' + h.sample.d + '</div>' +
       '<div class="chiprow"><span class="chip">' + h.note + '</span>' +
-        '<button class="chip speakbtn" data-action="speak" data-text="' + h.sample.d + '">🔊 اسمع</button></div>' +
-      '<div class="wordrow"><span class="wordchip"><span class="we">' + h.e + '</span><b>' + h.word + '</b></span></div>' +
+        '<button class="chip speakbtn" data-action="speak" data-say="' + esc(h.name + '|' + h.sample.d + '|' + h.word) + '" aria-label="اسمع الحركة والكلمة">🔊 اسمع</button></div>' +
+      '<div class="wordrow">' + wordChip({ w: h.word, e: h.e }) + '</div>' +
     '</div>';
   }
   function cardBuild(b) {
@@ -196,7 +203,7 @@
       '<div class="tiles">' + b.letters.map(l => '<span class="tile">' + l + '</span>').join('<span class="plus">+</span>') + '</div>' +
       '<div class="arrowdown">↓</div>' +
       '<div class="builtword"><span class="we big">' + b.e + '</span><b>' + b.word + '</b></div>' +
-      '<button class="chip speakbtn" data-action="speak" data-text="' + b.word + '">' + IC_SPK + ' اسمع الكلمة</button>' +
+      '<button class="chip speakbtn" data-action="speak" data-say="' + esc(b.word) + '">' + IC_SPK + ' اسمع الكلمة</button>' +
     '</div>';
   }
   function cardRead(w) {
@@ -204,7 +211,7 @@
       '<div class="slidetitle">اقرا الكلمة</div>' +
       '<div class="readword">' + w.word + '</div>' +
       '<div class="reademoji">' + w.e + '</div>' +
-      '<button class="chip speakbtn" data-action="speak" data-text="' + w.word + '">' + IC_SPK + ' اسمع</button>' +
+      '<button class="chip speakbtn" data-action="speak" data-say="' + esc(w.word) + '">' + IC_SPK + ' اسمع</button>' +
     '</div>';
   }
   function dots(n, emoji) {
@@ -224,14 +231,15 @@
     return '<div class="slide">' +
       '<div class="bignum">' + ar(n) + '</div>' +
       '<div class="chiprow"><span class="chip">' + C.NUM_NAMES[n] + ' <b class="wnum">' + n + '</b></span>' +
-        '<button class="chip speakbtn" data-action="speak" data-text="' + C.NUM_NAMES[n] + '">' + IC_SPK + ' اسمع</button></div>' +
+        '<button class="chip speakbtn" data-action="speak" data-say="' + esc(C.NUM_NAMES[n]) + '">' + IC_SPK + ' اسمع</button></div>' +
       tenFrame(n) +
     '</div>';
   }
   function cardMathShape(S) {
     return '<div class="slide">' +
       '<div class="shapebig">' + shapeSvg(S.id) + '</div>' +
-      '<div class="chiprow"><span class="chip big">' + S.name + '</span></div>' +
+      '<div class="chiprow"><span class="chip big">' + S.name + '</span>' +
+        '<button class="chip speakbtn" data-action="speak" data-say="' + esc(S.name) + '" aria-label="اسمع الشكل">' + IC_SPK + ' اسمع</button></div>' +
       (S.sides ? '<p class="note">له ' + ar(S.sides) + ' أضلاع</p>' : '<p class="note">مفيش فيه أضلاع ولا زوايا</p>') +
     '</div>';
   }
@@ -278,9 +286,9 @@
     return '<div class="slide" dir="ltr">' +
       '<div class="enletters"><span class="enbig">' + E.c + '</span><span class="enbig small">' + lo + '</span></div>' +
       '<div class="chiprow" dir="rtl"><span class="chip">' + E.c + ' / ' + lo + '</span>' +
-        '<button class="chip speakbtn" data-action="speak-en" data-text="' + E.c + '">🔊 اسمع</button></div>' +
+        '<button class="chip speakbtn" data-action="speak-en" data-say="' + esc(sayList(E.c, E.words)) + '">🔊 اسمع</button></div>' +
       '<div class="wordrow" dir="ltr">' + E.words.map(w =>
-        '<span class="wordchip en"><span class="we">' + w.e + '</span><b>' + w.w + '</b></span>').join('') + '</div>' +
+        '<button class="wordchip en" data-action="speak-en" data-say="' + esc(w.w) + '" aria-label="اسمع ' + esc(w.w) + '"><span class="we">' + w.e + '</span><b>' + w.w + '</b></button>').join('') + '</div>' +
     '</div>';
   }
   function cardEnCase(pairs) {
@@ -521,7 +529,7 @@
           '<label class="swrow"><span>الأصوات والمؤثرات</span><span class="sw"><input type="checkbox" id="setsound"' + (S.sound ? ' checked' : '') + '><i></i></span></label>' +
           '<label class="swrow"><span>نطق الحروف والكلمات</span><span class="sw"><input type="checkbox" id="setspeech"' + (S.speech ? ' checked' : '') + '><i></i></span></label>' +
           '<button class="btn danger" data-action="reset">مسح التقدّم والبدء من الأول</button>' +
-          '<p class="pnote">كل حاجة بتتسجل على الجهاز نفسه، مفيش حساب ولا إنترنت. النسخة ' + ui(1) + '.٠</p>' +
+          '<p class="pnote">كل حاجة بتتسجل على الجهاز نفسه، مفيش حساب ولا إنترنت. النسخة ' + ui(1) + '.٠.١</p>' +
         '</div>' +
       '</div>';
   }
@@ -608,8 +616,12 @@
       }
       return;
     }
-    if (a === 'speak') { window.speak(el.getAttribute('data-text'), 'ar-EG'); return; }
-    if (a === 'speak-en') { window.speak(el.getAttribute('data-text'), 'en-US'); return; }
+    if (a === 'speak' || a === 'speak-en') {
+      const raw = el.getAttribute('data-say') || el.getAttribute('data-text') || '';
+      const parts = raw.split('|').map(function (x) { return x.trim(); }).filter(Boolean);
+      window.say(parts, a === 'speak-en' ? 'en-US' : 'ar-EG');
+      return;
+    }
   });
 
   document.addEventListener('keydown', function (ev) {
@@ -619,11 +631,21 @@
     }
   });
 
-  window.addEventListener('hashchange', function () { render(); });
+  window.addEventListener('hashchange', function () { if (window.stopSpeech) window.stopSpeech(); render(); });
 
   /* ---------------- boot ---------------- */
   window.setSound(S.sound); window.setSpeech(S.speech);
   render();
+  /* splash: shown once at launch, never on in-app navigation */
+  (function () {
+    var sp = document.getElementById('splash');
+    if (!sp) return;
+    var HOLD = 1500, FADE = 430;
+    setTimeout(function () {
+      sp.classList.add('off');
+      setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, FADE);
+    }, HOLD);
+  })();
   if (location.protocol.indexOf('http') === 0) {
     const ml = document.createElement('link');
     ml.rel = 'manifest'; ml.href = 'manifest.webmanifest';
