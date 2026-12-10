@@ -1,3 +1,7 @@
+/*
+  © 2026 مصطفي هاني شردي (Mustafa Hany Sherdy) — كل الحقوق محفوظة.
+  هذا الملف مِلك صاحبه، ومحمي بملف LICENSE في جذر المستودع.
+*/
 /* أساس — offline cache */
 const CACHE = 'asas-v3';
 const FILES = [

@@ -1,3 +1,7 @@
+/*
+  © 2026 مصطفي هاني شردي (Mustafa Hany Sherdy) — كل الحقوق محفوظة.
+  هذا الملف مِلك صاحبه، ومحمي بملف LICENSE في جذر المستودع.
+*/
 /* أساس — curriculum data (all content hand-checked) */
 (function () {
   const AR = [

@@ -1,3 +1,7 @@
+/*
+  © 2026 مصطفي هاني شردي (Mustafa Hany Sherdy) — كل الحقوق محفوظة.
+  هذا الملف مِلك صاحبه، ومحمي بملف LICENSE في جذر المستودع.
+*/
 /* أساس — question generators. Every answer is derived from the content data, never typed twice. */
 (function () {
   const C = window.CONTENT;
